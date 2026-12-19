@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoreRail · 故事工坊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23234035' width='40' height='40' rx='8'/%3E%3Cpath d='M10 7V30H30M18 7V22H30' stroke='%23f9b05c' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/studio.css">
+<script defer src="src/book.js"></script>
+<script defer src="src/reader.js"></script>
+<script defer src="src/studio.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="mark">
+    <svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true"><path d="M6 4V27A7 7 0 0 0 13 34H36M15 4V20A5 5 0 0 0 20 25H36" stroke="#f4ad65" stroke-width="5"/><circle cx="29" cy="11" r="6" fill="#ffdfab"/></svg>
+    <h1>LoreRail</h1>
+  </div>
+  <div class="files">
+    <button id="new" data-i="plus" data-t="new"></button>
+    <button id="import" data-i="folder" data-t="import"></button>
+    <input type="file" id="file" hidden accept=".json,application/json">
+    <button id="export" data-i="down" data-t="export"></button>
+  </div>
+  <div class="playback">
+    <button id="language">EN</button>
+    <button id="play" data-i="play" data-t="play"></button>
+  </div>
+</header>
+<section class="bar">
+  <input id="name" maxlength="80" aria-label="Story" autocomplete="off" spellcheck="false">
+  <div id="save" role="status"></div>
+  <div class="commands">
+    <button id="undo" data-i="undo"></button>
+    <button id="redo" data-i="redo"></button>
+    <button id="audit" data-i="check"></button>
+  </div>
+</section>
+<nav class="switch" aria-label="View">
+  <button id="editView" data-t="write" data-i="pen" aria-pressed="true"></button>
+  <button id="graphView" data-t="graph" data-i="graph" aria-pressed="false"></button>
+</nav>
+<main class="work" data-view="write">
+  <section id="editor">
+    <div class="head"><h2 data-i="pen" data-t="write"></h2><button data-i="more" id="editMenu"></button></div>
+    <div class="sheet">
+      <div class="scene-line">
+        <span id="position"></span>
+        <div class="pair"><button id="previous" data-i="left"></button><button id="following" data-i="right"></button></div>
+      </div>
+      <input id="title" autocomplete="off" spellcheck="false" maxlength="64">
+      <label class="legend" for="text"><span data-t="body"></span><small id="length"></small></label>
+      <textarea id="text" maxlength="12000"></textarea>
+      <div class="legend"><span id="choiceCount"></span><span id="ending"></span></div>
+      <div id="connections"></div>
+      <div class="buttons">
+        <button id="branch" data-i="plus" data-t="branch"></button>
+        <button id="link" data-i="link" data-t="link"></button>
+      </div>
+    </div>
+  </section>
+  <section id="map">
+    <div class="head">
+      <h2 data-i="graph" data-t="graph"></h2>
+      <div class="tools">
+        <button id="add" data-i="plus" data-t="add"></button>
+        <button id="find" data-i="search"></button>
+        <button id="smaller" data-i="minus"></button>
+        <button id="fit">100%</button>
+        <button id="larger" data-i="plus"></button>
+      </div>
+    </div>
+    <div id="canvas" tabindex="0" role="region">
+      <div id="bounds"><div id="network">
+        <svg id="edges" aria-hidden="true"></svg>
+        <div id="stops"></div>
+      </div></div>
+    </div>
+    <div id="mapLegend"><span id="sceneTotal"></span><span id="endTotal"></span><span id="routeTotal"></span><button id="info" data-i="help"></button></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="summary"><h2 id="modalTitle"></h2><button id="close" data-i="close"></button></div>
+  <div id="panel"></div>
+</dialog>
+<noscript>This local app requires JavaScript. 此工具需要启用 JavaScript。</noscript>
+</body></html>

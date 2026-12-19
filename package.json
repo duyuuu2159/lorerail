@@ -1,0 +1,12 @@
+{
+  "name": "lorerail",
+  "version": "1.0.0",
+  "description": "Offline branching-story workbench, graph diagnostics and portable HTML reader.",
+  "license": "MIT",
+  "main": "src/book.js",
+  "bin": {"lorerail":"tools/publish.cjs"},
+  "files": ["src/", "index.html", "docs/", "tools/", "examples/", "README.zh-CN.md"],
+  "scripts": {"test":"node --test tests/book.test.cjs","portable":"node tools/inline.cjs","test:browser":"node tests/browser.cjs"},
+  "keywords": ["interactive-fiction","story-map","offline","writing","narrative"],
+  "engines": {"node":">=20"}
+}

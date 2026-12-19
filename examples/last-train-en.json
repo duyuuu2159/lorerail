@@ -1,0 +1,106 @@
+{
+  "format": "lorerail/1",
+  "lang": "en",
+  "name": "The Last Train to Yesterday",
+  "start": "s1",
+  "pages": [
+    {
+      "id": "s1",
+      "title": "Platform Thirteen",
+      "text": "Three minutes past midnight. Rain has washed away all but the first letter of the destination: Y.\n\nAn unscheduled train rolls in. The guard raises a brass lamp and calls your name.",
+      "choices": [
+        {
+          "label": "Ask about the fare",
+          "to": "s2"
+        },
+        {
+          "label": "Find a window seat",
+          "to": "s3"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "The guard’s lamp",
+      "text": "“We take one kind of fare.” Each page in the guard’s notebook holds something a passenger never said out loud.\n\nHe offers you a pen.",
+      "choices": [
+        {
+          "label": "Write the apology",
+          "to": "s5"
+        },
+        {
+          "label": "Give the pen back",
+          "to": "s4"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "The envelope",
+      "text": "The letter is in your ten-year-old handwriting. On the back are two tracks. One runs to the sea. The other breaks where the paper was folded.",
+      "choices": [
+        {
+          "label": "Look out of the window",
+          "to": "s4"
+        },
+        {
+          "label": "Find the writer",
+          "to": "s5"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Along for the ride",
+      "text": "Wheat glows in the dark outside. Your childhood face floats in the glass. From the next seat, someone taps twice on the window.",
+      "choices": [
+        {
+          "label": "Look behind you",
+          "to": "s5"
+        },
+        {
+          "label": "Leave at the next stop",
+          "to": "s7"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Lost and found",
+      "text": "Rows of slow clocks fill the lost-property office. Behind the counter a child holds a ticket just like yours.\n\n“Did you ever get to see the sea?”",
+      "choices": [
+        {
+          "label": "Draw an answer",
+          "to": "s6"
+        },
+        {
+          "label": "Invite the child along",
+          "to": "s8"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "A late reply",
+      "text": "You draw in the missing track. When you look up, the child is gone. On the counter rests a shell still damp with sea spray.",
+      "choices": [
+        {
+          "label": "Pocket the shell",
+          "to": "s7"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "A ticket for today",
+      "text": "Morning light finds the station coffee cart opening for business. On the back of your ticket, a fresh line of ink: Today is soon enough.",
+      "choices": []
+    },
+    {
+      "id": "s8",
+      "title": "On to tomorrow",
+      "text": "The train passes the edge of the map. You slide open the window. A sea breeze turns the notebook of regrets, page by page, until it reaches a blank one.",
+      "choices": []
+    }
+  ]
+}

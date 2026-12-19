@@ -1,0 +1,4 @@
+node_modules/
+dist/
+lorerail.html
+*.tgz
