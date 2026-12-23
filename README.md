@@ -6,6 +6,8 @@ Write a branching story, trace the routes through it, and give someone **one HTM
 
 ![Editor and the map of The Last Train to Yesterday](docs/studio-en.png)
 
+**Language links.** Open `lorerail.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## First journey
 
 Open **index.html** from this repository, or **lorerail.html** from a release. No server, extensions, external fonts or account required.
@@ -14,7 +16,7 @@ Open **index.html** from this repository, or **lorerail.html** from a release. N
 2. **Play** the eight-scene story, then try the second ending. Click a map stop to edit the passage or double back in the reader.
 3. **New branch** creates a scene with an incoming choice. **New scene** leaves it unlinked. **Link scene** connects to an existing one. The menu next to **Write** changes the opening, reorders choices or removes the selected scene with its incoming links.
 4. **Review** highlights missing text, duplicate choices, unresolved destinations, unlinked drafts and scenes with no route to an ending. A cycle with an exit is fine. Review also finds a shortest route to each reachable ending.
-5. Export **editable JSON** to keep everything. Export the **HTML reader** to share a playable copy without your unlinked scenes. No editor, remote service or local storage is needed to read the story.
+5. Export **editable JSON** to keep everything, **Markdown** for review and version control, or the **HTML reader** to share a playable copy without your unlinked scenes. No editor, remote service or local storage is needed to read the story.
 
 ![Reader with original panorama](docs/reader.png)
 
@@ -36,7 +38,7 @@ npm test
 node tools/inline.cjs lorerail.html
 ```
 
-The publisher prints JSON including shortest routes and issues. Exit 0 means ready, 1 means the draft is blocked, and 2 means invalid input, usage or I/O. Both builders require a new output file. The npm package exposes the same publisher as `lorerail`.
+The export menu offers JSON, Markdown and a standalone HTML reader. Markdown contains reachable scenes and links between choices, making it useful for review or a pull request without shipping the editor. The publisher prints JSON including shortest routes and issues. Exit 0 means ready, 1 means the draft is blocked, and 2 means invalid input, usage or I/O. Both builders require a new output file. The npm package exposes the same publisher as `lorerail`.
 
 For optional browser regression tests install `playwright-core` in a development environment, set `BROWSER_EXE` to a Chromium-based executable and run `node tests/browser.cjs`. Use `STUDIO_PATH` to test another HTML entry point and `QA_OUT` for downloads and screenshots. This exercises the editor, both reader endings, 18 viewport sizes in each language, blocked storage and touch controls.
 

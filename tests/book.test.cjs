@@ -174,6 +174,21 @@ test("the exported reader escapes source text in both title and embedded JSON",(
   const value=html.match(/id="book">([\s\S]+?)<\/script>/)[1];
   a.deepEqual(R.parse(value),b);a.equal(html.match(/<script/g).length,2);
 });
+test("markdown export keeps reachable routes and escapes author markup",()=>{
+  const b=R.sample("en");
+  const md=F.markdown(b);
+  a.match(md,/^# The Last Train to Yesterday/m);
+  a.match(md,/\[Ask about the fare\]\(#s2\)/);
+  a.match(md,/\*THE END\*/);
+  a.equal((md.match(/<a id=/g)||[]).length,8);
+  const unsafe=story([[]]);
+  unsafe.name="# title <script>";
+  unsafe.pages[0].title="<b>heading</b>";
+  unsafe.pages[0].text="[choice]\n# not a heading";
+  const safe=F.markdown(unsafe);
+  a.doesNotMatch(safe,/<script>|<b>/);
+  a.match(safe,/\\# not a heading/);
+});
 test("history batches typing but not cross-field edits",()=>{
   const b=story([[]]),h=R.timeline(b);
   h.change(s=>s.book.name="a","name",1000);h.change(s=>s.book.name="ab","name",1750);

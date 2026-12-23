@@ -25,6 +25,7 @@
     replace:["替换当前故事","Replace current story"],owned:["本机只有一份自动存档。请下载 JSON 保留其他版本。","One draft is stored locally. Export JSON to keep other versions."],
     json:["编辑存档 · JSON","Editable JSON"],moreJson:["保留全部场景，包括未连接的草稿。","Includes every scene, even unlinked drafts."],
     reader:["独立阅读版 · HTML","Standalone reader · HTML"],moreReader:["双击即可阅读。仅导出可从起点到达的场景。","Double-click to play. Only reachable scenes are included."],
+    markdown:["故事稿 · Markdown","Story script · Markdown"],moreMarkdown:["纯文本场景稿，保留选项链接，适合评审、版本控制和发布说明。","Plain-text scene script with choice links for review, version control and release notes."],
     blocked:["请先修复下列问题，再试玩或导出阅读版。","Resolve the errors before publishing or playing."],
     noName:["缺少故事标题","Missing story title"],noTitle:["缺少场景标题","Missing scene title"],noText:["正文为空","Empty passage"],
     noLabel:["选项缺少文字","Empty choice label"],sameLabel:["选项文字重复","Duplicate choice label"],
@@ -62,12 +63,15 @@
     svg.append(p);return svg;
   }
   const local="lorerail.draft.v1";
-  let session,lang=0,available=true,dirtyTab=false;
+  const linkedLocale = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  const linkedLanguage = ["zh", "zh-cn", "zh-hans"].includes(linkedLocale) ? "zh"
+    : linkedLocale === "en" ? "en" : null;
+  let session,lang=linkedLanguage==="en"?1:0,available=true,dirtyTab=false;
   try{
     const last=localStorage.getItem(local);
-    lang=localStorage.getItem("lorerail.ui")==="en"?1:0;
+    if(!linkedLanguage)lang=localStorage.getItem("lorerail.ui")==="en"?1:0;
     session=R.timeline(last?R.parse(last):R.sample(lang?"en":"zh"));
-  }catch{available=false;session=R.timeline(R.sample())}
+  }catch{available=false;session=R.timeline(R.sample(lang?"en":"zh"))}
   const t=k=>dict[k][lang],state=()=>session.state,book=()=>state().book;
   const current=()=>R.page(book(),state().id);
   const index=id=>book().pages.findIndex(p=>p.id===id);
@@ -304,6 +308,7 @@
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),15000);
   }
   const json=()=>download(R.serialize(book()),"story.lorerail.json","application/json");
+  const markdown=()=>download(F.markdown(book()),"story.md","text/markdown;charset=utf-8");
   const publish=()=>{
     if(!scan.valid)return audit();
     download(F.html(book()),"story.html","text/html;charset=utf-8");
@@ -384,6 +389,7 @@
   $("export").onclick=()=>{
     dialog(t("export"));line(t("owned"));
     action(t("json"),json,t("moreJson"));
+    action(t("markdown"),markdown,t("moreMarkdown"));
     action(t("reader"),publish,t("moreReader"));
   };
   $("info").onclick=()=>{dialog(t("info"));dict.tips.forEach(pair=>line(pair[lang]))};

@@ -141,5 +141,29 @@
 </script>
 </body></html>\n`;
   }
-  return Object.freeze({attach,html,published});
+  function markdownText(value) {
+    return String(value).split(/\r?\n/).map(line => {
+      let text = line.replace(/[\\`*_[\]<>]/g, "\\$&");
+      return text.replace(/^(\s*)([#>*+-]|\d+\.)\s/, "$1\\$2 ");
+    }).join("\n");
+  }
+  function markdown(b) {
+    const book = published(b), lines = ["# " + markdownText(book.name), ""];
+    lines.push(book.lang === "zh" ? "> 由 LoreRail 导出；仅包含从起点可达的场景。" :
+      "> Exported by LoreRail; only scenes reachable from the opening are included.", "");
+    const code = id => String(book.pages.findIndex(page => page.id === id) + 1).padStart(2, "0");
+    for (const page of book.pages) {
+      lines.push(`<a id="${page.id}"></a>`, `## ${code(page.id)} · ${markdownText(page.title)}`, "",
+        markdownText(page.text), "");
+      if (page.choices.length) {
+        for (const choice of page.choices)
+          lines.push(`- [${markdownText(choice.label)}](#${choice.to})`);
+      } else {
+        lines.push(book.lang === "zh" ? "*终点 · 完*" : "*THE END*");
+      }
+      lines.push("");
+    }
+    return lines.join("\n");
+  }
+  return Object.freeze({attach,html,markdown,published});
 });
