@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/lorerail). This repository preserves the original versions and history.
+
 # LoreRail
 
 [中文](README.zh-CN.md) · [Story format](docs/format.md) · [Example](examples/last-train-en.json) · [MIT](LICENSE)
